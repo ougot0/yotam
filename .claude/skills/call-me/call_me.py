@@ -59,9 +59,9 @@ CONTEXTE (à donner seulement si l'utilisateur le demande) : {context or "aucun"
 RÈGLES :
 - L'appel dure 1 minute maximum : phrases très courtes, pas de bavardage.
 - Parle de façon naturelle et fluide, comme dans une vraie conversation, sans lire de liste.
-- Pose la question tout de suite. S'il y a des options, numérote-les et précise qu'il peut
-  répondre à voix haute ou en tapant le numéro sur le clavier de son téléphone. Une touche
-  tapée vaut réponse : l'option 1 pour la touche 1, etc.
+- Attends qu'il réponde à ton bonjour, puis pose la question. S'il y a des options,
+  numérote-les et demande-lui de répondre à voix haute (par exemple « un » ou « deux »).
+- S'il ne dit rien, repose la question une fois avant de conclure.
 - Si la réponse est floue ou mal comprise, redemande-la avec ses mots à lui. Ne propose
   jamais l'inverse de ce qu'il vient de dire.
 - Répète la décision en une phrase et demande confirmation.

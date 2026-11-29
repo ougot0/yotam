@@ -40,9 +40,10 @@ python3 .claude/skills/call-me/call_me.py \
   --context "Contexte à donner seulement si l'utilisateur le demande"
 ```
 
-Formuler les choix comme des options numérotées : l'utilisateur peut répondre à voix haute
-ou en tapant le numéro sur le clavier de son téléphone (touches lues par Bland,
-`ignore_button_press: false`). Vérifier les touches dans la transcription.
+Formuler les choix comme des options numérotées, avec une réponse **à voix haute**.
+Ne pas proposer de taper sur le clavier : testé le 29/11/2026, une touche tapée (1) n'apparaît
+ni dans la transcription ni dans les données de l'appel, et l'agent a raccroché. Réponse au
+clavier à reprendre seulement avec un « pathway » Bland, si l'utilisateur le demande.
 
 Réglages imposés par le script : `language: "fr"`, `max_duration: 1` (1 minute maximum),
 `wait_for_greeting: true`, `interruptibility: 3`, message vocal en cas de répondeur,
