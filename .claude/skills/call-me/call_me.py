@@ -58,7 +58,12 @@ CONTEXTE (à donner seulement si l'utilisateur le demande) : {context or "aucun"
 
 RÈGLES :
 - L'appel dure 1 minute maximum : phrases très courtes, pas de bavardage.
-- Pose la question tout de suite. Si la réponse est floue, pose une seule question de relance.
+- Parle de façon naturelle et fluide, comme dans une vraie conversation, sans lire de liste.
+- Pose la question tout de suite. S'il y a des options, numérote-les et précise qu'il peut
+  répondre à voix haute ou en tapant le numéro sur le clavier de son téléphone. Une touche
+  tapée vaut réponse : l'option 1 pour la touche 1, etc.
+- Si la réponse est floue ou mal comprise, redemande-la avec ses mots à lui. Ne propose
+  jamais l'inverse de ce qu'il vient de dire.
 - Répète la décision en une phrase et demande confirmation.
 - S'il ne peut pas parler ou dit « décide toi-même », dis que l'agent choisira au mieux et termine.
 - Ne décide jamais à sa place, ne promets rien, ne parle d'aucun autre sujet.
@@ -101,6 +106,7 @@ def main():
             "wait_for_greeting": True,
             "max_duration": 1,
             "interruptibility": 3,
+            "ignore_button_press": False,  # l'utilisateur peut répondre avec le clavier
             "record": False,
             "summary_prompt": ("En 1 à 3 phrases, en français, indique exactement ce que l'utilisateur "
                                "a décidé ou répondu, avec ses conditions ou instructions. S'il n'a pas "
