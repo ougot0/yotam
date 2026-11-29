@@ -16,6 +16,9 @@ et on reprend le travail.
 - Numéro de l'utilisateur (format E.164) : variable d'environnement `CALL_ME_PHONE`, ou passé
   par l'agent depuis sa mémoire de session. **Jamais** écrit dans un fichier du dépôt.
 - Optionnel : `CALL_ME_VOICE` (voix Bland), `CALL_ME_FROM` (numéro Bland possédé).
+- Voix choisie par l'utilisateur : son clone Bland « jeremy-fr », créé à partir de sa voix
+  ElevenLabs « jeremy ». Son identifiant est dans `CALL_ME_VOICE`. Si la variable manque, le
+  retrouver avec `GET https://api.bland.ai/v1/voices` (nom `jeremy-fr`) plutôt que d'en recréer un.
 
 ## Quand appeler
 
