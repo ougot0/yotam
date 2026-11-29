@@ -143,6 +143,8 @@
     "nom": "Beignets de Hanouka",
     "description": "Sucre, Nutella, confiture, pomme — composez votre boîte sur mesure (parvé ou halavi). Dès 3 € le beignet.",
     "masque": false,
+    "ferme": false,
+    "dates_fermees": ["2026-12-04"],
     "lien": "beignets.html",
     "images": [
       "assets/images/creations/beignet-1.jpg",

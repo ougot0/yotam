@@ -91,8 +91,9 @@
   function beignetCard(b) {
     var imgs = b.images || [];
     var lien = b.lien || "beignets.html";
-    var html = '<article class="cake reveal is-visible beignet-card" data-sc-id="beignets">';
-    html += '<div class="cake-media"><div class="carousel"><div class="carousel-track">';
+    var ferme = b.ferme === true;
+    var html = '<article class="cake reveal is-visible beignet-card' + (ferme ? " is-unavailable" : "") + '" data-sc-id="beignets">';
+    html += '<div class="cake-media">' + (ferme ? '<span class="cake-badge">Commandes fermées</span>' : '') + '<div class="carousel"><div class="carousel-track">';
     imgs.forEach(function (u) { html += '<img src="' + esc(u) + '" alt="' + esc(b.nom) + '" loading="lazy" />'; });
     html += '</div>';
     if (imgs.length > 1) {
@@ -104,7 +105,9 @@
     html += '<div class="cake-body">';
     html += '<div class="cake-head"><h3>' + esc(b.nom) + '</h3><span class="price">dès 3&nbsp;€</span></div>';
     html += '<p class="cake-desc">' + esc(b.description) + '</p>';
-    html += '<div class="cake-actions"><a href="' + esc(lien) + '" class="btn btn-dark btn-block cake-beignet-link">Composer ma boîte 🍩</a></div>';
+    html += '<div class="cake-actions">' + (ferme
+      ? '<button type="button" class="btn btn-block" disabled aria-disabled="true" style="opacity:.55;cursor:not-allowed;">Commandes fermées</button>'
+      : '<a href="' + esc(lien) + '" class="btn btn-dark btn-block cake-beignet-link">Composer ma boîte 🍩</a>') + '</div>';
     html += '</div></article>';
     return html;
   }

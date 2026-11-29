@@ -193,6 +193,7 @@
       <!-- 4. Vos infos -->
       <h2 class="section-t">4. Vos coordonnées</h2>
       <p class="delay">🗓️ Commande à passer <strong>au minimum 5 jours à l'avance</strong>.</p>
+      <p class="delay" id="dates-fermees-note" hidden style="background:#f7e7e4;border-color:#e3b8b0;color:#8a3b2e;"></p>
       <form class="infos" id="order-form" novalidate>
         <div class="field"><label class="lbl" for="f-nom">Prénom & nom <span class="req">*</span></label><input type="text" id="f-nom" placeholder="Votre nom" required></div>
         <div class="field"><label class="lbl" for="f-email">E-mail <span class="req">*</span></label><input type="email" id="f-email" placeholder="vous@exemple.com" required></div>
@@ -219,6 +220,15 @@
     var PRIX = { sucre:3.00, nutella:3.50, confiture:3.50, pomme:3.50 };
     var qty = { sucre:0, nutella:0, confiture:0, pomme:0 };
     var total = 0; // nombre total de beignets voulu
+    var datesFermees = [];
+    function frDate(iso){ var p=String(iso).split("-"); return p.length===3 ? p[2]+"/"+p[1]+"/"+p[0] : iso; }
+    function dateBloquee(v){ return datesFermees.indexOf(v) !== -1; }
+    if(window.fetch){ fetch("content.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+      if(d && d.beignets && Array.isArray(d.beignets.dates_fermees)){
+        datesFermees=d.beignets.dates_fermees;
+        if(datesFermees.length){ var n=document.getElementById("dates-fermees-note"); if(n){ n.hidden=false; n.innerHTML="⚠️ Dates non disponibles pour les beignets : <strong>"+datesFermees.map(frDate).join(", ")+"</strong>."; } }
+      }
+    }).catch(function(){}); }
 
     /* ---------- Carrousel ---------- */
     (function(){
@@ -287,7 +297,10 @@
     var minStr=dmin.getFullYear()+"-"+String(dmin.getMonth()+1).padStart(2,"0")+"-"+String(dmin.getDate()).padStart(2,"0");
     var frMin=String(dmin.getDate()).padStart(2,"0")+"/"+String(dmin.getMonth()+1).padStart(2,"0")+"/"+dmin.getFullYear();
     var dateEl=document.getElementById("f-date"); dateEl.min=minStr;
-    dateEl.addEventListener("change",function(){ if(dateEl.value && dateEl.value<minStr){ dateEl.value=""; showMsg(false,"🗓️ Date trop proche : délai minimum de 5 jours. Première date possible : le "+frMin+"."); } });
+    dateEl.addEventListener("change",function(){
+      if(dateEl.value && dateEl.value<minStr){ dateEl.value=""; showMsg(false,"🗓️ Date trop proche : délai minimum de 5 jours. Première date possible : le "+frMin+"."); }
+      else if(dateEl.value && dateBloquee(dateEl.value)){ var v=dateEl.value; dateEl.value=""; showMsg(false,"🗓️ Le "+frDate(v)+" n'est pas disponible pour les beignets. Merci de choisir une autre date."); }
+    });
 
     /* ---------- Livraison ---------- */
     var addrWrap=document.getElementById("addr-wrap"), addrNote=document.getElementById("addr-note"), addrInput=document.getElementById("f-addr");
@@ -310,6 +323,7 @@
       if(!tel) return showMsg(false,"Merci d'indiquer votre téléphone.");
       if(!dateEl.value) return showMsg(false,"Merci de choisir une date.");
       if(dateEl.value<minStr){ return showMsg(false,"🗓️ Date trop proche : délai minimum de 5 jours (première date : "+frMin+")."); }
+      if(dateBloquee(dateEl.value)){ return showMsg(false,"🗓️ Le "+frDate(dateEl.value)+" n'est plus disponible pour les beignets. Choisissez une autre date."); }
       if(livr && !addrInput.value.trim()) return showMsg(false,"Merci d'indiquer l'adresse de livraison.");
 
       var kosher=(document.querySelector('input[name="kosher"]:checked')||{}).value||"";
