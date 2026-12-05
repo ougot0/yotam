@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_player"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.1, 0.1, 0.12, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 0.96, 0.9, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="mat_sol"]
+albedo_color = Color(0.45, 0.38, 0.33, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_mur"]
+albedo_color = Color(0.66, 0.62, 0.55, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_plan"]
+albedo_color = Color(0.6, 0.62, 0.65, 1)
+metallic = 0.6
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="mat_bois"]
+albedo_color = Color(0.62, 0.42, 0.24, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_noir"]
+albedo_color = Color(0.12, 0.12, 0.13, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_feu"]
+albedo_color = Color(0.8, 0.2, 0.1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.25, 0.05, 1)
+emission_energy_multiplier = 0.6
+
+[sub_resource type="StandardMaterial3D" id="mat_frigo"]
+albedo_color = Color(0.92, 0.95, 1, 1)
+metallic = 0.3
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="mat_passe"]
+albedo_color = Color(0.3, 0.65, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="mat_assiette"]
+albedo_color = Color(0.98, 0.98, 0.98, 1)
+
+[sub_resource type="CapsuleShape3D" id="forme_joueur"]
+radius = 0.35
+height = 1.7
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env")
+
+[node name="Cuisine" type="Node3D" parent="."]
+
+[node name="Sol" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+use_collision = true
+size = Vector3(10, 0.2, 8)
+material = SubResource("mat_sol")
+
+[node name="Plafond" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+use_collision = true
+size = Vector3(10, 0.2, 8)
+material = SubResource("mat_mur")
+
+[node name="MurFond" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.1)
+use_collision = true
+size = Vector3(10.4, 3.2, 0.2)
+material = SubResource("mat_mur")
+
+[node name="MurDevant" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 4.1)
+use_collision = true
+size = Vector3(10.4, 3.2, 0.2)
+material = SubResource("mat_mur")
+
+[node name="MurGauche" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3.2, 8.4)
+material = SubResource("mat_mur")
+
+[node name="MurDroit" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, 0)
+use_collision = true
+size = Vector3(0.2, 3.2, 8.4)
+material = SubResource("mat_mur")
+
+[node name="Frigo" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 1, -3.55)
+use_collision = true
+size = Vector3(1, 2, 0.9)
+material = SubResource("mat_frigo")
+
+[node name="EtiquetteFrigo" type="Label3D" parent="Cuisine/Frigo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+billboard = 1
+text = "Frigo"
+font_size = 36
+
+[node name="PlanDecoupe" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0.45, -3.6)
+use_collision = true
+size = Vector3(2.4, 0.9, 0.8)
+material = SubResource("mat_plan")
+
+[node name="PlancheADecouper" type="CSGBox3D" parent="Cuisine/PlanDecoupe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, 0)
+size = Vector3(0.7, 0.05, 0.45)
+material = SubResource("mat_bois")
+
+[node name="Etiquette" type="Label3D" parent="Cuisine/PlanDecoupe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+billboard = 1
+text = "Découpe"
+font_size = 36
+
+[node name="Cuisiniere" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -3.6)
+use_collision = true
+size = Vector3(1.6, 0.9, 0.8)
+material = SubResource("mat_noir")
+
+[node name="Feu1" type="CSGCylinder3D" parent="Cuisine/Cuisiniere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.46, 0)
+radius = 0.2
+height = 0.02
+sides = 24
+material = SubResource("mat_feu")
+
+[node name="Feu2" type="CSGCylinder3D" parent="Cuisine/Cuisiniere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.46, 0)
+radius = 0.2
+height = 0.02
+sides = 24
+material = SubResource("mat_feu")
+
+[node name="Etiquette" type="Label3D" parent="Cuisine/Cuisiniere"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+billboard = 1
+text = "Cuisson"
+font_size = 36
+
+[node name="PlanAssemblage" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.45, -3.6)
+use_collision = true
+size = Vector3(2.4, 0.9, 0.8)
+material = SubResource("mat_plan")
+
+[node name="Assiette" type="CSGCylinder3D" parent="Cuisine/PlanAssemblage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+radius = 0.18
+height = 0.03
+sides = 24
+material = SubResource("mat_assiette")
+
+[node name="Etiquette" type="Label3D" parent="Cuisine/PlanAssemblage"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+billboard = 1
+text = "Assemblage"
+font_size = 36
+
+[node name="Passe" type="CSGBox3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, 2.2)
+use_collision = true
+size = Vector3(3, 1, 0.7)
+material = SubResource("mat_passe")
+
+[node name="Etiquette" type="Label3D" parent="Cuisine/Passe"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+billboard = 1
+text = "Service"
+font_size = 36
+
+[node name="Lampe1" type="OmniLight3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, -1.5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.75
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="Lampe2" type="OmniLight3D" parent="Cuisine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 1.5)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 0.75
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="Joueur" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 1)
+script = ExtResource("1_player")
+
+[node name="Collision" type="CollisionShape3D" parent="Joueur"]
+shape = SubResource("forme_joueur")
+
+[node name="Tete" type="Node3D" parent="Joueur"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Joueur/Tete"]
+current = true
+fov = 75.0
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Viseur" type="Label" parent="Interface"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -16.0
+offset_right = 10.0
+offset_bottom = 16.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Aide" type="Label" parent="Interface"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 600.0
+offset_bottom = 120.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "ZQSD / flèches : se déplacer    Souris : regarder
+Maj : courir    Espace : sauter
+Échap : libérer la souris    Clic : reprendre la souris"
