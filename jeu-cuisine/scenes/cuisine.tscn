@@ -1,0 +1,1931 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cuisine.gd" id="1_eyq13"]
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_diff.jpg" id="2_mvf5s"]
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_nor.jpg" id="3_xhg1p"]
+[ext_resource type="Texture2D" path="res://assets/textures/long_white_tiles/long_white_tiles_arm.jpg" id="4_goctx"]
+[ext_resource type="Script" path="res://scripts/modele3d.gd" id="5_wf2yj"]
+[ext_resource type="Script" path="res://scripts/station.gd" id="6_h74n7"]
+[ext_resource type="Script" path="res://scripts/item.gd" id="7_ueun0"]
+[ext_resource type="Script" path="res://scripts/porte.gd" id="8_w0eim"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="9_dmmqe"]
+
+[sub_resource type="Environment" id="Environment_ckl3j"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.025, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.95, 0.96, 1, 1)
+ambient_light_energy = 0.3
+tonemap_mode = 4
+ssr_enabled = true
+ssr_max_steps = 48
+ssao_enabled = true
+ssao_radius = 0.6
+ssao_intensity = 1.4
+ssil_enabled = true
+glow_enabled = true
+glow_hdr_threshold = 1.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s63il"]
+albedo_color = Color(0.62, 0.63, 0.64, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_fdhpl"]
+size = Vector3(10, 0.1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_00pbt"]
+size = Vector3(10, 0.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n482p"]
+albedo_color = Color(0.96, 0.96, 0.95, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_rp8ce"]
+size = Vector3(10.4, 0.1, 8.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qlqgy"]
+size = Vector3(10.4, 0.1, 8.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bn1cl"]
+albedo_color = Color(0.93, 0.91, 0.87, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_vqt38"]
+size = Vector3(10.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4l56l"]
+size = Vector3(10.4, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8kfwu"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o5gwf"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_etlx5"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8mbc"]
+size = Vector3(0.2, 3, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnp26"]
+size = Vector3(6.75, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_621di"]
+size = Vector3(6.75, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ha3ti"]
+size = Vector3(1.15, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xorht"]
+size = Vector3(1.15, 3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxxhq"]
+size = Vector3(2.1, 0.7, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b8kwy"]
+size = Vector3(2.1, 0.7, 0.2)
+
+[sub_resource type="ORMMaterial3D" id="ORMMaterial3D_833jl"]
+albedo_texture = ExtResource("2_mvf5s")
+orm_texture = ExtResource("4_goctx")
+normal_enabled = true
+normal_texture = ExtResource("3_xhg1p")
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 5
+
+[sub_resource type="BoxMesh" id="BoxMesh_ycv2m"]
+size = Vector3(10, 1.2, 0.01)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r1ikh"]
+size = Vector3(0.01, 1.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrwh1"]
+albedo_color = Color(0.74, 0.75, 0.77, 1)
+metallic = 0.85
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ylqy"]
+size = Vector3(10, 0.1, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qcbuo"]
+size = Vector3(0.02, 0.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wdued"]
+albedo_color = Color(0.25, 0.22, 0.2, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_xbrk2"]
+size = Vector3(2.4, 0.1, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_igpdx"]
+size = Vector3(2.4, 0.1, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_db6nh"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_i1s8g"]
+size = Vector3(2.4, 3, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7kclp"]
+size = Vector3(2.4, 3, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fhwxh"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_5j3y3"]
+size = Vector3(0.2, 3, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o6omf"]
+size = Vector3(0.2, 3, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bp7bk"]
+albedo_color = Color(0.15, 0.13, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_urtcn"]
+size = Vector3(0.2, 3, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_61chy"]
+size = Vector3(0.2, 3, 1.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3dblh"]
+size = Vector3(2.1, 2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nt5xc"]
+albedo_color = Color(0.8, 0.81, 0.82, 1)
+metallic = 0.95
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="BoxMesh_4ubcx"]
+size = Vector3(1.4, 0.01, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d43r6"]
+size = Vector3(1.39, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_22283"]
+size = Vector3(1.4, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b7chh"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_nu3iq"]
+size = Vector3(1.37, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6otms"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ehjcu"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_77toj"]
+size = Vector3(1.4, 0.9, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r0yty"]
+size = Vector3(1.4, 0.92, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cxq2m"]
+size = Vector3(0.6, 0.12, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d65cr"]
+size = Vector3(0.6, 0.12, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wavol"]
+size = Vector3(1.5, 0.9, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wts4d"]
+size = Vector3(1.49, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_exalx"]
+size = Vector3(1.5, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tsjs"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_vgdja"]
+size = Vector3(1.47, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nqwmk"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dg3ua"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a7g38"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lr0tn"]
+size = Vector3(1.6, 0.9, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ixvjx"]
+size = Vector3(1.59, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_so6o8"]
+size = Vector3(1.6, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i4rnn"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_vmnii"]
+size = Vector3(1.57, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nvjua"]
+size = Vector3(0.32, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qmwc3"]
+size = Vector3(0.32, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gbrwm"]
+size = Vector3(0.32, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wukvu"]
+size = Vector3(0.95, 0.03, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l6l5o"]
+size = Vector3(0.95, 0.03, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vl22f"]
+size = Vector3(1.49, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7olpm"]
+size = Vector3(1.5, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trcdl"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_663au"]
+size = Vector3(1.47, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_keqwr"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh0qj"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n4wp1"]
+size = Vector3(0.3, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hor1p"]
+size = Vector3(1.5, 0.9, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wvpow"]
+size = Vector3(1.3, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_emjwk"]
+size = Vector3(0.76, 0.9, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k2iv2"]
+size = Vector3(0.84, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qdskv"]
+size = Vector3(0.85, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rnmup"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ubw0y"]
+size = Vector3(0.82, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3xmra"]
+size = Vector3(0.51, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bdsdq"]
+size = Vector3(0.76, 0.9, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bn3uo"]
+size = Vector3(0.84, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xq7j1"]
+size = Vector3(0.85, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_srwrw"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_sk8sg"]
+size = Vector3(0.82, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uhy8i"]
+size = Vector3(0.51, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8wgyt"]
+size = Vector3(0.76, 0.9, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4faqd"]
+size = Vector3(0.84, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_atyjy"]
+size = Vector3(0.85, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e8fu3"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_vnnke"]
+size = Vector3(0.82, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fupdq"]
+size = Vector3(0.51, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5wlwg"]
+size = Vector3(0.76, 0.9, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vx0mu"]
+size = Vector3(0.84, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_w2l46"]
+size = Vector3(0.85, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nptiv"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxbf2"]
+size = Vector3(0.82, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_by02y"]
+size = Vector3(0.51, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3jy0t"]
+size = Vector3(0.76, 0.9, 0.85)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lr141"]
+size = Vector3(0.84, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nwija"]
+size = Vector3(0.85, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_us714"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_e4i2e"]
+size = Vector3(0.82, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_krtlc"]
+size = Vector3(0.51, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eytii"]
+size = Vector3(0.8, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m1dqs"]
+size = Vector3(0.79, 0.82, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qex41"]
+size = Vector3(0.8, 0.04, 1.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2turj"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_vqo8t"]
+size = Vector3(0.77, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qwidt"]
+size = Vector3(0.48, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hdeb2"]
+size = Vector3(0.8, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_c8680"]
+size = Vector3(0.79, 0.82, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_uiqlu"]
+size = Vector3(0.8, 0.04, 1.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr4bn"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_tjgfe"]
+size = Vector3(0.77, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_l3esy"]
+size = Vector3(0.48, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hf440"]
+size = Vector3(0.8, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rsvhr"]
+size = Vector3(0.79, 0.82, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pxby5"]
+size = Vector3(0.8, 0.04, 1.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qdnkb"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ejfhw"]
+size = Vector3(0.77, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_reass"]
+size = Vector3(0.48, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0w3ro"]
+size = Vector3(0.8, 0.9, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5dhla"]
+size = Vector3(0.79, 0.82, 0.95)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xvm0c"]
+size = Vector3(0.8, 0.04, 1.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5y68f"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_6u5lo"]
+size = Vector3(0.77, 0.08, 0.9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ruth"]
+size = Vector3(0.48, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7kxf6"]
+size = Vector3(0.72, 1, 1.1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vab3p"]
+size = Vector3(1.39, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rintk"]
+size = Vector3(1.4, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h1ie3"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_pq0u2"]
+size = Vector3(1.37, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dtoa8"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_78miu"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o4j2o"]
+size = Vector3(1.4, 0.9, 0.76)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6t1ti"]
+size = Vector3(2, 0.9, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u0piw"]
+size = Vector3(1.99, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a4h1n"]
+size = Vector3(2, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ac10b"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_fsrrx"]
+size = Vector3(1.97, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xj3xw"]
+size = Vector3(0.4, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nafsx"]
+size = Vector3(0.4, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mpqwv"]
+size = Vector3(0.4, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ekigq"]
+size = Vector3(1.9, 0.06, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_adfl1"]
+size = Vector3(1.4, 0.9, 0.76)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kxmqo"]
+size = Vector3(1.39, 0.82, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ojn3p"]
+size = Vector3(1.4, 0.04, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rvwx3"]
+albedo_color = Color(0.08, 0.08, 0.09, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="BoxMesh_ornqh"]
+size = Vector3(1.37, 0.08, 0.66)
+
+[sub_resource type="BoxMesh" id="BoxMesh_16lsi"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r30fa"]
+size = Vector3(0.42, 0.015, 0.02)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_07vrf"]
+size = Vector3(0.45, 0.7, 0.45)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fyda7"]
+roughness = 0.8
+emission_enabled = true
+emission = Color(1, 0.98, 0.95, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_amk3t"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lexao"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_eyl3n"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4a7jf"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_247uh"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_p602f"]
+size = Vector3(1.2, 0.01, 0.5)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kc4e2"]
+radius = 0.28
+height = 1.7
+
+[node name="Cuisine" type="Node3D" unique_id=78076564]
+script = ExtResource("1_eyq13")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1817985485]
+environment = SubResource("Environment_ckl3j")
+
+[node name="Reflets" type="ReflectionProbe" parent="." unique_id=1256849759]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+size = Vector3(10, 3, 8)
+box_projection = true
+enable_shadows = true
+ambient_mode = 0
+
+[node name="Piece" type="Node3D" parent="." unique_id=79406100]
+
+[node name="Sol" type="StaticBody3D" parent="Piece" unique_id=478709208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/Sol" unique_id=371705]
+material_override = SubResource("StandardMaterial3D_s63il")
+mesh = SubResource("BoxMesh_fdhpl")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/Sol" unique_id=1973918591]
+shape = SubResource("BoxShape3D_00pbt")
+
+[node name="Plafond" type="StaticBody3D" parent="Piece" unique_id=1535977489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/Plafond" unique_id=1099013086]
+material_override = SubResource("StandardMaterial3D_n482p")
+mesh = SubResource("BoxMesh_rp8ce")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/Plafond" unique_id=1461222291]
+shape = SubResource("BoxShape3D_qlqgy")
+
+[node name="MurFond" type="StaticBody3D" parent="Piece" unique_id=483465962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/MurFond" unique_id=274502383]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_vqt38")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/MurFond" unique_id=103322568]
+shape = SubResource("BoxShape3D_4l56l")
+
+[node name="MurGauche" type="StaticBody3D" parent="Piece" unique_id=2136578521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/MurGauche" unique_id=1901315326]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_8kfwu")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/MurGauche" unique_id=612178144]
+shape = SubResource("BoxShape3D_o5gwf")
+
+[node name="MurDroit" type="StaticBody3D" parent="Piece" unique_id=1029213399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/MurDroit" unique_id=1230079157]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_etlx5")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/MurDroit" unique_id=857865100]
+shape = SubResource("BoxShape3D_d8mbc")
+
+[node name="MurDevantG" type="StaticBody3D" parent="Piece" unique_id=1513299442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.625, 1.5, 4.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/MurDevantG" unique_id=488314240]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_vnp26")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/MurDevantG" unique_id=413549379]
+shape = SubResource("BoxShape3D_621di")
+
+[node name="MurDevantD" type="StaticBody3D" parent="Piece" unique_id=1985694803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.425, 1.5, 4.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/MurDevantD" unique_id=123548454]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_ha3ti")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/MurDevantD" unique_id=172197915]
+shape = SubResource("BoxShape3D_xorht")
+
+[node name="Linteau" type="StaticBody3D" parent="Piece" unique_id=874038240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 2.65, 4.1)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/Linteau" unique_id=726965644]
+material_override = SubResource("StandardMaterial3D_bn1cl")
+mesh = SubResource("BoxMesh_sxxhq")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/Linteau" unique_id=2065325544]
+shape = SubResource("BoxShape3D_b8kwy")
+
+[node name="CredenceFond" type="MeshInstance3D" parent="Piece" unique_id=1349905508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -3.995)
+material_override = SubResource("ORMMaterial3D_833jl")
+mesh = SubResource("BoxMesh_ycv2m")
+
+[node name="CredenceGauche" type="MeshInstance3D" parent="Piece" unique_id=24943728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.995, 1.5, -1)
+material_override = SubResource("ORMMaterial3D_833jl")
+mesh = SubResource("BoxMesh_r1ikh")
+
+[node name="PlintheFond" type="MeshInstance3D" parent="Piece" unique_id=1248466482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -3.99)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_2ylqy")
+
+[node name="PlintheD" type="MeshInstance3D" parent="Piece" unique_id=2006151646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.99, 0.05, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_qcbuo")
+
+[node name="CouloirSol" type="StaticBody3D" parent="Piece" unique_id=1454169740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, -0.05, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/CouloirSol" unique_id=1893526013]
+material_override = SubResource("StandardMaterial3D_wdued")
+mesh = SubResource("BoxMesh_xbrk2")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/CouloirSol" unique_id=15245139]
+shape = SubResource("BoxShape3D_igpdx")
+
+[node name="CouloirFond" type="StaticBody3D" parent="Piece" unique_id=1785274733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 1.5, 5.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/CouloirFond" unique_id=2126071840]
+material_override = SubResource("StandardMaterial3D_db6nh")
+mesh = SubResource("BoxMesh_i1s8g")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/CouloirFond" unique_id=789810120]
+shape = SubResource("BoxShape3D_7kclp")
+
+[node name="CouloirG" type="StaticBody3D" parent="Piece" unique_id=698809900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.5, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/CouloirG" unique_id=253073461]
+material_override = SubResource("StandardMaterial3D_fhwxh")
+mesh = SubResource("BoxMesh_5j3y3")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/CouloirG" unique_id=1328592200]
+shape = SubResource("BoxShape3D_o6omf")
+
+[node name="CouloirD" type="StaticBody3D" parent="Piece" unique_id=2086057739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Piece/CouloirD" unique_id=421608149]
+material_override = SubResource("StandardMaterial3D_bp7bk")
+mesh = SubResource("BoxMesh_urtcn")
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/CouloirD" unique_id=483798151]
+shape = SubResource("BoxShape3D_61chy")
+
+[node name="BarriereSalle" type="StaticBody3D" parent="Piece" unique_id=310881118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 1, 4.7)
+
+[node name="Collision" type="CollisionShape3D" parent="Piece/BarriereSalle" unique_id=20878246]
+shape = SubResource("BoxShape3D_3dblh")
+
+[node name="PanneauSalle" type="Label3D" parent="Piece" unique_id=1128217306]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.8, 1.6, 5.79)
+pixel_size = 0.004
+modulate = Color(1, 1, 1, 0.6)
+text = "SALLE
+(bientôt)"
+font_size = 48
+
+[node name="LigneCuisson" type="Node3D" parent="." unique_id=2126088036]
+
+[node name="MeubleFriteuse" type="MeshInstance3D" parent="LigneCuisson" unique_id=1411771967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0, -3.62)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_4ubcx")
+
+[node name="Caisson" type="MeshInstance3D" parent="LigneCuisson/MeubleFriteuse" unique_id=1287677124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_d43r6")
+
+[node name="Plan" type="MeshInstance3D" parent="LigneCuisson/MeubleFriteuse" unique_id=485962778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_22283")
+
+[node name="Plinthe" type="MeshInstance3D" parent="LigneCuisson/MeubleFriteuse" unique_id=1591805404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_b7chh")
+mesh = SubResource("BoxMesh_nu3iq")
+
+[node name="Poignee0" type="MeshInstance3D" parent="LigneCuisson/MeubleFriteuse" unique_id=921701274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_6otms")
+
+[node name="Poignee1" type="MeshInstance3D" parent="LigneCuisson/MeubleFriteuse" unique_id=182961947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_ehjcu")
+
+[node name="MeubleFriteuseCol" type="StaticBody3D" parent="LigneCuisson" unique_id=137250589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.45, -3.62)
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/MeubleFriteuseCol" unique_id=1543850109]
+shape = SubResource("BoxShape3D_77toj")
+
+[node name="Friteuse" type="Node3D" parent="LigneCuisson" unique_id=1828741556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3, 0.9, -3.62)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/friteuse.glb"
+pieces = PackedStringArray()
+largeur = 0.6
+
+[node name="Piano" type="Node3D" parent="LigneCuisson" unique_id=697895967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, -3.57)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/piano.glb"
+pieces = PackedStringArray()
+hauteur = 0.92
+
+[node name="PianoCol" type="StaticBody3D" parent="LigneCuisson" unique_id=1906589244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.46, -3.62)
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/PianoCol" unique_id=623812409]
+shape = SubResource("BoxShape3D_r0yty")
+
+[node name="Cuisson1" type="StaticBody3D" parent="LigneCuisson" unique_id=1426893136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 0.93, -3.57)
+script = ExtResource("6_h74n7")
+type = 3
+nom = "Poêle"
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Cuisson1" unique_id=1688009505]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("BoxShape3D_cxq2m")
+
+[node name="Point" type="Marker3D" parent="LigneCuisson/Cuisson1" unique_id=667449477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Poele" type="Node3D" parent="LigneCuisson/Cuisson1" unique_id=446953773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_Pan_02_Coockware_0")
+largeur = 0.52
+
+[node name="Cuisson2" type="StaticBody3D" parent="LigneCuisson" unique_id=1274359822]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 0.93, -3.57)
+script = ExtResource("6_h74n7")
+type = 3
+nom = "Poêle"
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Cuisson2" unique_id=380035651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+shape = SubResource("BoxShape3D_d65cr")
+
+[node name="Point" type="Marker3D" parent="LigneCuisson/Cuisson2" unique_id=252638023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+
+[node name="Poele" type="Node3D" parent="LigneCuisson/Cuisson2" unique_id=378131263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_Pan_02_Coockware_0")
+largeur = 0.52
+
+[node name="Hotte" type="Node3D" parent="LigneCuisson" unique_id=1678168067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.95, -3.7)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/hotte.glb"
+pieces = PackedStringArray()
+largeur = 1.6
+
+[node name="Plan1" type="StaticBody3D" parent="LigneCuisson" unique_id=289260501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 0, -3.62)
+script = ExtResource("6_h74n7")
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Plan1" unique_id=781102016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_wavol")
+
+[node name="Point" type="Marker3D" parent="LigneCuisson/Plan1" unique_id=971899828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=139912930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_wts4d")
+
+[node name="Plan" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=2015032982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_exalx")
+
+[node name="Plinthe" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=1947555367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_3tsjs")
+mesh = SubResource("BoxMesh_vgdja")
+
+[node name="Poignee0" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=893557611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_nqwmk")
+
+[node name="Poignee1" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=380003450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_dg3ua")
+
+[node name="Poignee2" type="MeshInstance3D" parent="LigneCuisson/Plan1" unique_id=1323054458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_a7g38")
+
+[node name="Plan2" type="StaticBody3D" parent="LigneCuisson" unique_id=89520252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -3.62)
+script = ExtResource("6_h74n7")
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Plan2" unique_id=148052528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_lr0tn")
+
+[node name="Point" type="Marker3D" parent="LigneCuisson/Plan2" unique_id=1941449971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=768726506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_ixvjx")
+
+[node name="Plan" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=218249819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_so6o8")
+
+[node name="Plinthe" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=117957187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_i4rnn")
+mesh = SubResource("BoxMesh_vmnii")
+
+[node name="Poignee0" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=549048782]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.53333336, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_nvjua")
+
+[node name="Poignee1" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=780697678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_qmwc3")
+
+[node name="Poignee2" type="MeshInstance3D" parent="LigneCuisson/Plan2" unique_id=793730561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53333336, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_gbrwm")
+
+[node name="Salamandre" type="Node3D" parent="LigneCuisson" unique_id=302037896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.45, -3.67)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/salamandre.glb"
+pieces = PackedStringArray()
+largeur = 0.85
+
+[node name="ConsoleSalamandre" type="StaticBody3D" parent="LigneCuisson" unique_id=1842346082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.95, 1.43, -3.72)
+
+[node name="Mesh" type="MeshInstance3D" parent="LigneCuisson/ConsoleSalamandre" unique_id=2119454978]
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_wukvu")
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/ConsoleSalamandre" unique_id=821455868]
+shape = SubResource("BoxShape3D_l6l5o")
+
+[node name="Casserole" type="Node3D" parent="LigneCuisson" unique_id=501868913]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 1.05, 0.9, -3.72)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_Pot_02_Coockware_0")
+largeur = 0.32
+
+[node name="Evier" type="Node3D" parent="LigneCuisson" unique_id=314983691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 0, -3.62)
+
+[node name="Caisson" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=934500755]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_vl22f")
+
+[node name="Plan" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=1342550988]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_7olpm")
+
+[node name="Plinthe" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=289208482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_trcdl")
+mesh = SubResource("BoxMesh_663au")
+
+[node name="Poignee0" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=1946240876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_keqwr")
+
+[node name="Poignee1" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=1994258409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_sh0qj")
+
+[node name="Poignee2" type="MeshInstance3D" parent="LigneCuisson/Evier" unique_id=221677626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_n4wp1")
+
+[node name="Bac" type="Node3D" parent="LigneCuisson/Evier" unique_id=81319781]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.6, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/evier.glb"
+pieces = PackedStringArray()
+
+[node name="Col" type="StaticBody3D" parent="LigneCuisson/Evier" unique_id=1246151313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Evier/Col" unique_id=522430146]
+shape = SubResource("BoxShape3D_hor1p")
+
+[node name="Frigo" type="StaticBody3D" parent="LigneCuisson" unique_id=679874485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.15, 0, -3.6)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "steak_cru"
+nom = "Frigo (steaks)"
+
+[node name="Collision" type="CollisionShape3D" parent="LigneCuisson/Frigo" unique_id=968910973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_wvpow")
+
+[node name="Point" type="Marker3D" parent="LigneCuisson/Frigo" unique_id=972774178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.45)
+
+[node name="Modele" type="Node3D" parent="LigneCuisson/Frigo" unique_id=391049385]
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/frigo52.glb"
+pieces = PackedStringArray()
+hauteur = 2.0
+
+[node name="GardeManger" type="Node3D" parent="." unique_id=2145651198]
+
+[node name="Pain" type="StaticBody3D" parent="GardeManger" unique_id=1022570884]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.62, 0, -2.4)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "pain"
+nom = "Pains à burger"
+
+[node name="Collision" type="CollisionShape3D" parent="GardeManger/Pain" unique_id=1660876766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_emjwk")
+
+[node name="Point" type="Marker3D" parent="GardeManger/Pain" unique_id=344902445]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="GardeManger/Pain" unique_id=1963366175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_k2iv2")
+
+[node name="Plan" type="MeshInstance3D" parent="GardeManger/Pain" unique_id=1645533089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_qdskv")
+
+[node name="Plinthe" type="MeshInstance3D" parent="GardeManger/Pain" unique_id=1723424826]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_rnmup")
+mesh = SubResource("BoxMesh_ubw0y")
+
+[node name="Poignee0" type="MeshInstance3D" parent="GardeManger/Pain" unique_id=120972858]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_3xmra")
+
+[node name="Bac" type="Node3D" parent="GardeManger/Pain" unique_id=1100262018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_DishTray_03_Trays_0")
+largeur = 0.55
+
+[node name="Deco_pain" type="Node3D" parent="GardeManger/Pain" unique_id=1908265661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@2" type="Node3D" parent="GardeManger/Pain" unique_id=1333915601]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.91, 0.03)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@3" type="Node3D" parent="GardeManger/Pain" unique_id=1844402747]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="Etiquette" type="Label3D" parent="GardeManger/Pain" unique_id=1462096779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.37)
+pixel_size = 0.0035
+modulate = Color(0.15, 0.15, 0.17, 1)
+text = "PAINS À BURGER"
+font_size = 40
+outline_size = 0
+
+[node name="Fromage" type="StaticBody3D" parent="GardeManger" unique_id=2041863694]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.62, 0, -1.55)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "fromage"
+nom = "Cheddar"
+
+[node name="Collision" type="CollisionShape3D" parent="GardeManger/Fromage" unique_id=2125472927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_bdsdq")
+
+[node name="Point" type="Marker3D" parent="GardeManger/Fromage" unique_id=1242796033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="GardeManger/Fromage" unique_id=204528040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_bn3uo")
+
+[node name="Plan" type="MeshInstance3D" parent="GardeManger/Fromage" unique_id=79326156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_xq7j1")
+
+[node name="Plinthe" type="MeshInstance3D" parent="GardeManger/Fromage" unique_id=1064156756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_srwrw")
+mesh = SubResource("BoxMesh_sk8sg")
+
+[node name="Poignee0" type="MeshInstance3D" parent="GardeManger/Fromage" unique_id=145719686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_uhy8i")
+
+[node name="Bac" type="Node3D" parent="GardeManger/Fromage" unique_id=1066565233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_DishTray_03_Trays_0")
+largeur = 0.55
+
+[node name="Deco_fromage" type="Node3D" parent="GardeManger/Fromage" unique_id=824503750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@4" type="Node3D" parent="GardeManger/Fromage" unique_id=268427332]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.91, 0.03)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@5" type="Node3D" parent="GardeManger/Fromage" unique_id=1759260679]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="Etiquette" type="Label3D" parent="GardeManger/Fromage" unique_id=1474889031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.37)
+pixel_size = 0.0035
+modulate = Color(0.15, 0.15, 0.17, 1)
+text = "CHEDDAR"
+font_size = 40
+outline_size = 0
+
+[node name="Salade" type="StaticBody3D" parent="GardeManger" unique_id=246041575]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.62, 0, -0.7)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "salade"
+nom = "Salade"
+
+[node name="Collision" type="CollisionShape3D" parent="GardeManger/Salade" unique_id=2026034584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_8wgyt")
+
+[node name="Point" type="Marker3D" parent="GardeManger/Salade" unique_id=697745146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="GardeManger/Salade" unique_id=477042855]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_4faqd")
+
+[node name="Plan" type="MeshInstance3D" parent="GardeManger/Salade" unique_id=920833475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_atyjy")
+
+[node name="Plinthe" type="MeshInstance3D" parent="GardeManger/Salade" unique_id=1044422522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_e8fu3")
+mesh = SubResource("BoxMesh_vnnke")
+
+[node name="Poignee0" type="MeshInstance3D" parent="GardeManger/Salade" unique_id=466682137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_fupdq")
+
+[node name="Bac" type="Node3D" parent="GardeManger/Salade" unique_id=938878608]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_DishTray_03_Trays_0")
+largeur = 0.55
+
+[node name="Deco_salade" type="Node3D" parent="GardeManger/Salade" unique_id=1403313767]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@6" type="Node3D" parent="GardeManger/Salade" unique_id=272593550]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.91, 0.03)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@7" type="Node3D" parent="GardeManger/Salade" unique_id=143508983]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="Etiquette" type="Label3D" parent="GardeManger/Salade" unique_id=666950647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.37)
+pixel_size = 0.0035
+modulate = Color(0.15, 0.15, 0.17, 1)
+text = "SALADE"
+font_size = 40
+outline_size = 0
+
+[node name="Tomate" type="StaticBody3D" parent="GardeManger" unique_id=1067160710]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.62, 0, 0.15)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "tomate"
+nom = "Tomates"
+
+[node name="Collision" type="CollisionShape3D" parent="GardeManger/Tomate" unique_id=85848572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_5wlwg")
+
+[node name="Point" type="Marker3D" parent="GardeManger/Tomate" unique_id=695387937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="GardeManger/Tomate" unique_id=1702906863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_vx0mu")
+
+[node name="Plan" type="MeshInstance3D" parent="GardeManger/Tomate" unique_id=1728465788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_w2l46")
+
+[node name="Plinthe" type="MeshInstance3D" parent="GardeManger/Tomate" unique_id=696213074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_nptiv")
+mesh = SubResource("BoxMesh_vxbf2")
+
+[node name="Poignee0" type="MeshInstance3D" parent="GardeManger/Tomate" unique_id=1479405226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_by02y")
+
+[node name="Bac" type="Node3D" parent="GardeManger/Tomate" unique_id=92974611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_DishTray_03_Trays_0")
+largeur = 0.55
+
+[node name="Deco_tomate" type="Node3D" parent="GardeManger/Tomate" unique_id=13994493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@8" type="Node3D" parent="GardeManger/Tomate" unique_id=1098541388]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.91, 0.03)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@9" type="Node3D" parent="GardeManger/Tomate" unique_id=1598356649]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="Etiquette" type="Label3D" parent="GardeManger/Tomate" unique_id=907097449]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.37)
+pixel_size = 0.0035
+modulate = Color(0.15, 0.15, 0.17, 1)
+text = "TOMATES"
+font_size = 40
+outline_size = 0
+
+[node name="Oignons" type="StaticBody3D" parent="GardeManger" unique_id=1779820006]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.62, 0, 1)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "oignon"
+nom = "Oignons"
+
+[node name="Collision" type="CollisionShape3D" parent="GardeManger/Oignons" unique_id=1044688707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_3jy0t")
+
+[node name="Point" type="Marker3D" parent="GardeManger/Oignons" unique_id=1598754865]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="GardeManger/Oignons" unique_id=264195853]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_lr141")
+
+[node name="Plan" type="MeshInstance3D" parent="GardeManger/Oignons" unique_id=1702979812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_nwija")
+
+[node name="Plinthe" type="MeshInstance3D" parent="GardeManger/Oignons" unique_id=965992307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_us714")
+mesh = SubResource("BoxMesh_e4i2e")
+
+[node name="Poignee0" type="MeshInstance3D" parent="GardeManger/Oignons" unique_id=1716437383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_krtlc")
+
+[node name="Bac" type="Node3D" parent="GardeManger/Oignons" unique_id=762628021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_DishTray_03_Trays_0")
+largeur = 0.55
+
+[node name="Deco_oignon" type="Node3D" parent="GardeManger/Oignons" unique_id=1124637448]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@10" type="Node3D" parent="GardeManger/Oignons" unique_id=314232599]
+transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 0, 0.91, 0.03)
+script = ExtResource("7_ueun0")
+
+[node name="@Node3D@11" type="Node3D" parent="GardeManger/Oignons" unique_id=589443239]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 0.12, 0.91, 0)
+script = ExtResource("7_ueun0")
+
+[node name="Etiquette" type="Label3D" parent="GardeManger/Oignons" unique_id=1400006274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, -0.37)
+pixel_size = 0.0035
+modulate = Color(0.15, 0.15, 0.17, 1)
+text = "OIGNONS"
+font_size = 40
+outline_size = 0
+
+[node name="Ustensiles" type="Node3D" parent="GardeManger" unique_id=953838722]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.8, 1.55, 2.4)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_Ladle", "SM_Spatula", "SM_BigSpoon")
+largeur = 0.5
+
+[node name="Ilot" type="Node3D" parent="." unique_id=1878145382]
+
+[node name="Decoupe1" type="StaticBody3D" parent="Ilot" unique_id=1023688409]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, 0)
+script = ExtResource("6_h74n7")
+type = 2
+nom = "Planche à découper"
+
+[node name="Collision" type="CollisionShape3D" parent="Ilot/Decoupe1" unique_id=151075886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_eytii")
+
+[node name="Point" type="Marker3D" parent="Ilot/Decoupe1" unique_id=1167969070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.912, 0.12)
+
+[node name="Caisson" type="MeshInstance3D" parent="Ilot/Decoupe1" unique_id=369450052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_m1dqs")
+
+[node name="Plan" type="MeshInstance3D" parent="Ilot/Decoupe1" unique_id=1241144128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_qex41")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Ilot/Decoupe1" unique_id=1259017592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_2turj")
+mesh = SubResource("BoxMesh_vqo8t")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Ilot/Decoupe1" unique_id=1047603775]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.49)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_qwidt")
+
+[node name="Planche" type="Node3D" parent="Ilot/Decoupe1" unique_id=1107609149]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.1)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_CuttingBoard_Small_Trays_0")
+largeur = 0.5
+
+[node name="Couteau" type="Node3D" parent="Ilot/Decoupe1" unique_id=1717639892]
+transform = Transform3D(-3.14722e-08, 0.72, 0, -0.72, -3.14722e-08, 0, 0, 0, 0.72, 0.23, 0.912, 0.05)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/couteau.glb"
+pieces = PackedStringArray()
+correction = Vector3(0, 0, 90)
+
+[node name="Decoupe2" type="StaticBody3D" parent="Ilot" unique_id=34148131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 0)
+script = ExtResource("6_h74n7")
+type = 2
+nom = "Planche à découper"
+
+[node name="Collision" type="CollisionShape3D" parent="Ilot/Decoupe2" unique_id=744752966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_hdeb2")
+
+[node name="Point" type="Marker3D" parent="Ilot/Decoupe2" unique_id=835896295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.912, 0.12)
+
+[node name="Caisson" type="MeshInstance3D" parent="Ilot/Decoupe2" unique_id=645181131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_c8680")
+
+[node name="Plan" type="MeshInstance3D" parent="Ilot/Decoupe2" unique_id=722841627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_uiqlu")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Ilot/Decoupe2" unique_id=1727717220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_jr4bn")
+mesh = SubResource("BoxMesh_tjgfe")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Ilot/Decoupe2" unique_id=1494395066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.49)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_l3esy")
+
+[node name="Planche" type="Node3D" parent="Ilot/Decoupe2" unique_id=159649288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0.1)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kitset.glb"
+pieces = PackedStringArray("SM_CuttingBoard_Small_Trays_0")
+largeur = 0.5
+
+[node name="Couteau" type="Node3D" parent="Ilot/Decoupe2" unique_id=872974217]
+transform = Transform3D(-3.14722e-08, 0.72, 0, -0.72, -3.14722e-08, 0, 0, 0, 0.72, 0.23, 0.912, 0.05)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/couteau.glb"
+pieces = PackedStringArray()
+correction = Vector3(0, 0, 90)
+
+[node name="PlanIlot" type="StaticBody3D" parent="Ilot" unique_id=1215696677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+script = ExtResource("6_h74n7")
+
+[node name="Collision" type="CollisionShape3D" parent="Ilot/PlanIlot" unique_id=1244593584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_hf440")
+
+[node name="Point" type="Marker3D" parent="Ilot/PlanIlot" unique_id=632890578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.912, 0.12)
+
+[node name="Caisson" type="MeshInstance3D" parent="Ilot/PlanIlot" unique_id=1448791962]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_rsvhr")
+
+[node name="Plan" type="MeshInstance3D" parent="Ilot/PlanIlot" unique_id=90461714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_pxby5")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Ilot/PlanIlot" unique_id=351625351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_qdnkb")
+mesh = SubResource("BoxMesh_ejfhw")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Ilot/PlanIlot" unique_id=1131724873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.49)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_reass")
+
+[node name="Assiettes" type="StaticBody3D" parent="Ilot" unique_id=427552418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 0)
+script = ExtResource("6_h74n7")
+type = 0
+produit = "assiette"
+nom = "Assiettes"
+
+[node name="Collision" type="CollisionShape3D" parent="Ilot/Assiettes" unique_id=782355751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_0w3ro")
+
+[node name="Point" type="Marker3D" parent="Ilot/Assiettes" unique_id=289552706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.912, 0.12)
+
+[node name="Caisson" type="MeshInstance3D" parent="Ilot/Assiettes" unique_id=587483915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_5dhla")
+
+[node name="Plan" type="MeshInstance3D" parent="Ilot/Assiettes" unique_id=424887515]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_xvm0c")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Ilot/Assiettes" unique_id=486257214]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_5y68f")
+mesh = SubResource("BoxMesh_6u5lo")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Ilot/Assiettes" unique_id=515977417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.49)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_0ruth")
+
+[node name="Pile0" type="Node3D" parent="Ilot/Assiettes" unique_id=838991151]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Pile1" type="Node3D" parent="Ilot/Assiettes" unique_id=718294465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.914, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Pile2" type="Node3D" parent="Ilot/Assiettes" unique_id=1783531433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.928, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Pile3" type="Node3D" parent="Ilot/Assiettes" unique_id=2101045587]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.942, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Pile4" type="Node3D" parent="Ilot/Assiettes" unique_id=788306067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.956, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Pile5" type="Node3D" parent="Ilot/Assiettes" unique_id=1007808188]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, -0.15)
+script = ExtResource("7_ueun0")
+
+[node name="Equipements" type="Node3D" parent="." unique_id=394518839]
+
+[node name="FourCuisiniere" type="Node3D" parent="Equipements" unique_id=1010779198]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.64, 0, -1.4)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/fourset.glb"
+pieces = PackedStringArray()
+largeur = 1.05
+
+[node name="FourCol" type="StaticBody3D" parent="Equipements" unique_id=367381694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.64, 0.5, -1.4)
+
+[node name="Collision" type="CollisionShape3D" parent="Equipements/FourCol" unique_id=1831734678]
+shape = SubResource("BoxShape3D_7kxf6")
+
+[node name="PlanMicro" type="Node3D" parent="Equipements" unique_id=1939287485]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.62, 0, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="Equipements/PlanMicro" unique_id=2025721144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_vab3p")
+
+[node name="Plan" type="MeshInstance3D" parent="Equipements/PlanMicro" unique_id=497239137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_rintk")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Equipements/PlanMicro" unique_id=831952141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_h1ie3")
+mesh = SubResource("BoxMesh_pq0u2")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Equipements/PlanMicro" unique_id=1501293306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_dtoa8")
+
+[node name="Poignee1" type="MeshInstance3D" parent="Equipements/PlanMicro" unique_id=2033330830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_78miu")
+
+[node name="Col" type="StaticBody3D" parent="Equipements/PlanMicro" unique_id=223964873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="Collision" type="CollisionShape3D" parent="Equipements/PlanMicro/Col" unique_id=534809328]
+shape = SubResource("BoxShape3D_o4j2o")
+
+[node name="MicroOndes" type="Node3D" parent="Equipements/PlanMicro" unique_id=1966904269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.9, -0.08)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/micro.glb"
+pieces = PackedStringArray()
+largeur = 0.52
+
+[node name="Bol" type="Node3D" parent="Equipements/PlanMicro" unique_id=1102359405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.9, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kpack.glb"
+pieces = PackedStringArray("Bowl")
+largeur = 0.26
+
+[node name="Fouet" type="Node3D" parent="Equipements/PlanMicro" unique_id=122642840]
+transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0.35, 1, 0.05)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/kpack.glb"
+pieces = PackedStringArray("Whisk")
+largeur = 0.3
+
+[node name="Carton1" type="Node3D" parent="Equipements" unique_id=65114718]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 4.6, 0, 2.2)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/carton1.glb"
+pieces = PackedStringArray()
+hauteur = 0.5
+
+[node name="Carton2" type="Node3D" parent="Equipements" unique_id=1415736722]
+transform = Transform3D(0.9961947, 0, -0.08715574, 0, 1, 0, 0.08715574, 0, 0.9961947, 4.55, 0, 2.85)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/carton2.glb"
+pieces = PackedStringArray()
+hauteur = 0.4
+
+[node name="Carton3" type="Node3D" parent="Equipements" unique_id=2119896988]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 4.58, 0.4, 2.8)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/carton2.glb"
+pieces = PackedStringArray()
+hauteur = 0.35
+
+[node name="Journaux" type="Node3D" parent="Equipements" unique_id=1849771633]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0.5, 2.2)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/journaux.glb"
+pieces = PackedStringArray()
+largeur = 0.3
+
+[node name="Passe" type="Node3D" parent="." unique_id=1811874875]
+
+[node name="Envoi" type="StaticBody3D" parent="Passe" unique_id=487783886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 3.62)
+script = ExtResource("6_h74n7")
+type = 5
+nom = "Passe"
+
+[node name="Collision" type="CollisionShape3D" parent="Passe/Envoi" unique_id=1872599634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_6t1ti")
+
+[node name="Point" type="Marker3D" parent="Passe/Envoi" unique_id=1424883668]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.05)
+
+[node name="Caisson" type="MeshInstance3D" parent="Passe/Envoi" unique_id=1800786231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_u0piw")
+
+[node name="Plan" type="MeshInstance3D" parent="Passe/Envoi" unique_id=737673146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_a4h1n")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Passe/Envoi" unique_id=1219331321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_ac10b")
+mesh = SubResource("BoxMesh_fsrrx")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Passe/Envoi" unique_id=1120550457]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6666667, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_xj3xw")
+
+[node name="Poignee1" type="MeshInstance3D" parent="Passe/Envoi" unique_id=174281307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_nafsx")
+
+[node name="Poignee2" type="MeshInstance3D" parent="Passe/Envoi" unique_id=963157584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6666667, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_mpqwv")
+
+[node name="BandeChauffante" type="MeshInstance3D" parent="Passe/Envoi" unique_id=222947943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.1)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_ekigq")
+
+[node name="LumiereChauffante" type="SpotLight3D" parent="Passe/Envoi" unique_id=313829027]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.55, 0.05)
+light_color = Color(1, 0.6, 0.35, 1)
+light_energy = 2.0
+spot_range = 1.2
+spot_angle = 50.0
+
+[node name="PlanPasse" type="StaticBody3D" parent="Passe" unique_id=1223867570]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 3.62)
+script = ExtResource("6_h74n7")
+
+[node name="Collision" type="CollisionShape3D" parent="Passe/PlanPasse" unique_id=202216904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_adfl1")
+
+[node name="Point" type="Marker3D" parent="Passe/PlanPasse" unique_id=231784705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Caisson" type="MeshInstance3D" parent="Passe/PlanPasse" unique_id=1308592936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0)
+material_override = SubResource("StandardMaterial3D_hrwh1")
+mesh = SubResource("BoxMesh_kxmqo")
+
+[node name="Plan" type="MeshInstance3D" parent="Passe/PlanPasse" unique_id=2071968925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0.01)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_ojn3p")
+
+[node name="Plinthe" type="MeshInstance3D" parent="Passe/PlanPasse" unique_id=501314922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0.02)
+material_override = SubResource("StandardMaterial3D_rvwx3")
+mesh = SubResource("BoxMesh_ornqh")
+
+[node name="Poignee0" type="MeshInstance3D" parent="Passe/PlanPasse" unique_id=1022232613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_16lsi")
+
+[node name="Poignee1" type="MeshInstance3D" parent="Passe/PlanPasse" unique_id=1593664940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.78, 0.37)
+material_override = SubResource("StandardMaterial3D_nt5xc")
+mesh = SubResource("BoxMesh_r30fa")
+
+[node name="Sauces" type="Node3D" parent="Passe" unique_id=1391035899]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.05, 0.9, 3.57)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/sauces.glb"
+pieces = PackedStringArray()
+
+[node name="Caisse" type="Node3D" parent="Passe" unique_id=1246718137]
+transform = Transform3D(-0.9396926, 0, 0.3420202, 0, 1, 0, -0.3420202, 0, -0.9396926, -1.75, 0.9, 3.57)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/caisse.glb"
+pieces = PackedStringArray()
+largeur = 0.45
+
+[node name="Terminal" type="Node3D" parent="Passe" unique_id=1324811669]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.2, 0.9, 3.72)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/pos.glb"
+pieces = PackedStringArray()
+hauteur = 0.14
+
+[node name="Poubelle" type="StaticBody3D" parent="Passe" unique_id=1844095004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, 3.62)
+script = ExtResource("6_h74n7")
+type = 4
+nom = "Poubelle"
+
+[node name="Collision" type="CollisionShape3D" parent="Passe/Poubelle" unique_id=1362905001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("BoxShape3D_07vrf")
+
+[node name="Point" type="Marker3D" parent="Passe/Poubelle" unique_id=1470878879]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+
+[node name="Modele" type="Node3D" parent="Passe/Poubelle" unique_id=1565355432]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/poubelle.glb"
+pieces = PackedStringArray()
+hauteur = 0.65
+
+[node name="EcranCommandes" type="Node3D" parent="." unique_id=1813981338]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.4, 1.75, 3.96)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/tv.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+
+[node name="Tickets" type="Label3D" parent="." unique_id=1178437960]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.4, 2.08, 3.92)
+pixel_size = 0.0032
+modulate = Color(0.85, 1, 0.9, 1)
+font_size = 30
+outline_size = 0
+vertical_alignment = 0
+
+[node name="Porte" type="Node3D" parent="." unique_id=283322179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8, 0, 4.1)
+script = ExtResource("8_w0eim")
+
+[node name="Cadre" type="Node3D" parent="Porte" unique_id=1687697472]
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/porte.glb"
+pieces = PackedStringArray("Doorframe", "DoorBordure")
+hauteur = 2.45
+
+[node name="BattantGauche" type="Node3D" parent="Porte" unique_id=2125785543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Feuille" type="Node3D" parent="Porte/BattantGauche" unique_id=1629694260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/porte.glb"
+pieces = PackedStringArray("Door_Door", "Window frame", "Handel", "Doorglasses", "DoorHolder")
+hauteur = 2.45
+
+[node name="BattantDroit" type="Node3D" parent="Porte" unique_id=146680569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="Feuille" type="Node3D" parent="Porte/BattantDroit" unique_id=1751516892]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/porte.glb"
+pieces = PackedStringArray("Door_Door", "Window frame", "Handel", "Doorglasses", "DoorHolder")
+hauteur = 2.45
+
+[node name="Lumieres" type="Node3D" parent="." unique_id=2061727934]
+
+[node name="Plafonnier0" type="Node3D" parent="Lumieres" unique_id=361369681]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.91, -2.6)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur0" type="MeshInstance3D" parent="Lumieres" unique_id=1574385526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.905, -2.6)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_amk3t")
+
+[node name="Lumiere0" type="OmniLight3D" parent="Lumieres" unique_id=60562761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.6, -2.6)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 5.5
+
+[node name="Plafonnier1" type="Node3D" parent="Lumieres" unique_id=472611458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.91, 1)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur1" type="MeshInstance3D" parent="Lumieres" unique_id=1681604390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.905, 1)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_lexao")
+
+[node name="Lumiere1" type="OmniLight3D" parent="Lumieres" unique_id=1980592527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 2.6, 1)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+omni_range = 5.5
+
+[node name="Plafonnier2" type="Node3D" parent="Lumieres" unique_id=1996425842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.91, -2.6)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur2" type="MeshInstance3D" parent="Lumieres" unique_id=526194535]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.905, -2.6)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_eyl3n")
+
+[node name="Lumiere2" type="OmniLight3D" parent="Lumieres" unique_id=1051561201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -2.6)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 5.5
+
+[node name="Plafonnier3" type="Node3D" parent="Lumieres" unique_id=875125399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.91, 1)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur3" type="MeshInstance3D" parent="Lumieres" unique_id=120221340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.905, 1)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_4a7jf")
+
+[node name="Lumiere3" type="OmniLight3D" parent="Lumieres" unique_id=458634766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 1)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+omni_range = 5.5
+
+[node name="Plafonnier4" type="Node3D" parent="Lumieres" unique_id=336208173]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.91, -2.6)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur4" type="MeshInstance3D" parent="Lumieres" unique_id=1859624926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.905, -2.6)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_247uh")
+
+[node name="Lumiere4" type="OmniLight3D" parent="Lumieres" unique_id=393019019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.6, -2.6)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+shadow_enabled = true
+omni_range = 5.5
+
+[node name="Plafonnier5" type="Node3D" parent="Lumieres" unique_id=1771503946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.91, 1)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/plafonnier.glb"
+pieces = PackedStringArray()
+largeur = 1.3
+correction = Vector3(90, 0, 0)
+
+[node name="Diffuseur5" type="MeshInstance3D" parent="Lumieres" unique_id=242669816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.905, 1)
+material_override = SubResource("StandardMaterial3D_fyda7")
+mesh = SubResource("BoxMesh_p602f")
+
+[node name="Lumiere5" type="OmniLight3D" parent="Lumieres" unique_id=1354143813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 2.6, 1)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 1.1
+omni_range = 5.5
+
+[node name="SuspensionIlot" type="Node3D" parent="Lumieres" unique_id=1724757699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/lampe_m.glb"
+pieces = PackedStringArray()
+largeur = 2.6
+
+[node name="LumiereIlot" type="SpotLight3D" parent="Lumieres" unique_id=403116239]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.85, 0)
+light_energy = 2.5
+shadow_enabled = true
+spot_range = 3.0
+spot_angle = 60.0
+
+[node name="SuspensionPasse" type="Node3D" parent="Lumieres" unique_id=286927579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 3, 3.4)
+script = ExtResource("5_wf2yj")
+fichier = "res://assets/cuisine/lampe_aim.glb"
+pieces = PackedStringArray()
+hauteur = 1.1
+
+[node name="Joueur" type="CharacterBody3D" parent="." unique_id=1400618054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.9, 1.6)
+script = ExtResource("9_dmmqe")
+
+[node name="Collision" type="CollisionShape3D" parent="Joueur" unique_id=1700695239]
+shape = SubResource("CapsuleShape3D_kc4e2")
+
+[node name="Tete" type="Node3D" parent="Joueur" unique_id=1362477474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Joueur/Tete" unique_id=2012145406]
+current = true
+near = 0.03

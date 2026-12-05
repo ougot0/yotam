@@ -20,6 +20,7 @@ var _cible: Node = null        # ce que le joueur vise
 
 
 func _ready() -> void:
+	add_to_group("joueur")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_rayon = RayCast3D.new()
 	_rayon.target_position = Vector3(0, 0, -portee)
