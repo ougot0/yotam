@@ -106,7 +106,7 @@ func _texte_ticket(c: Dictionary) -> String:
 	var ing := []
 	for k in RECETTES[c["nom"]]["ingredients"]:
 		ing.append(Item.NOMS[k].to_lower())
-	return "#%d  %s  (%d s)\n   %s" % [c["n"], c["nom"], int(ceil(c["reste"])), ", ".join(ing)]
+	return "#%d  %s  (%d s)\n%s" % [c["n"], c["nom"], int(ceil(c["reste"])), ", ".join(ing)]
 
 
 func _maj(delta: float) -> void:
@@ -156,7 +156,7 @@ func _interface() -> void:
 	_l_commandes = _label(e, 17)
 	_l_commandes.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	_l_commandes.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_l_commandes.offset_top = 16
+	_l_commandes.offset_top = 60
 	_l_commandes.offset_right = -20
 	var aide := _label(e, 15)
 	aide.text = "ZQSD bouger · Souris regarder · E / clic utiliser · Maj courir · Échap souris"

@@ -30,4 +30,27 @@ Modèles gratuits venant de Sketchfab (via le miroir Objaverse). Merci aux auteu
 - `lavevaisselle.glb` : « Professional Dishwasher » par FractDesign — CC Attribution — https://sketchfab.com/3d-models/5fca08c4867e40cf991813dfcd9537bb
 - `rackpoeles.glb` : « Wall pan rack » par Sousinho — CC Attribution — https://sketchfab.com/3d-models/30670ee10e524344bad2030a7833c8d6
 - `nourriture.glb` : « Game Ready Food Asset Pack » par Meerschaum Digital — CC Attribution — https://sketchfab.com/3d-models/822fa185ff9d492ca5999dd4df18e0d0
+- `evier2.glb` : « Evier de cuisine » par boitaloran — CC Attribution — https://sketchfab.com/3d-models/3961cc3a18db401295663bbc9cc62308
+- `cuisine211209.glb` : « 211209- Cuisine » par Andykk — CC Attribution — https://sketchfab.com/3d-models/d8400af940bc4bfe8d172d8fe0b3cca3
+- `challah.glb` : « Challah Bread » par Moshe Caine — CC Attribution — https://sketchfab.com/3d-models/6b011856b5374c8a814c6532ef94a68b
+- `vaisselle_lp.glb` : « Low Poly Tableware » par Yanez Designs — CC Attribution — https://sketchfab.com/3d-models/7e3aeb6622ce4672968d8cabbb63cbd3
+- `ailes.glb` : « Fried chicken wings 01 » par moshimoshi.noradesu — CC Attribution-NonCommercial-ShareAlike — https://sketchfab.com/3d-models/24ea128bbd284fb3aa284b11890bb944
+- `huile20l.glb` : « 20L OIL bottle » par Kwon_Hyuk — CC Attribution — https://sketchfab.com/3d-models/86bedfb7ff3e4682bebbdf38ebe933b4
+- `condiment.glb` : « Condiment Bottle » par legobus5 — CC Attribution — https://sketchfab.com/3d-models/f1b71bc8830d4774a224a3cb472313d0
+- `epices.glb` : « Spice Container » par alessandro.mlabs — CC Attribution — https://sketchfab.com/3d-models/9336ba99aeea42eaa4837567ab70af03
+- `cagette.glb` : « Wooden vegetable crate » par Aurel3D — CC Attribution — https://sketchfab.com/3d-models/3cd5e9c8e7e4438db89169445afd7ccd
+- `cagette2.glb` : « Small Vegetable Crate » par Helyeouka — CC Attribution — https://sketchfab.com/3d-models/b24a2b9978844b1d9a29484c99a11fdb
+- `wok.glb` : « Stainless Steel Wok » par Aullwen — CC Attribution — https://sketchfab.com/3d-models/ad73e31b3f4543de9a6f42d9ff3e3f1c
+- `extincteur.glb` : « Fire Extinguisher » par Loïc — CC Attribution — https://sketchfab.com/3d-models/5676b179b3b744c0aaae53a3dcea2300
+- `horloge.glb` : « Wall Clock » par FelipeMSX — CC Attribution — https://sketchfab.com/3d-models/2e964ac0242e4b1789adfd9549c653dc
+- `balance.glb` : « Metal Kitchen Scale (Free Download) » par Kless — CC Attribution — https://sketchfab.com/3d-models/fc7516eb93ec4c99a3c155c765d58aef
+- `oeufs.glb` : « Egg box » par Antoine Dresen — CC Attribution — https://sketchfab.com/3d-models/39fcb564613c45c1a2689410fb49c6f0
+- `essuietout.glb` : « Paper Towel Roll » par HippoStance — CC Attribution — https://sketchfab.com/3d-models/e10eb527561048b6bc1786c8c44cd0f5
+- `toque.glb` : « Chef Hat » par Awesopossum — CC Attribution — https://sketchfab.com/3d-models/cacfc7474a604ed4b0275b8a3293eff6
+- `boitierelec.glb` : « Electrical box - FREE » par Mathieu Godard — CC Attribution — https://sketchfab.com/3d-models/383a234d6d80421fbe67080048cbbc70
+- `seau.glb` : « Mop & Bucket FREE Low Poly » par Lady Lion Studios — CC Attribution — https://sketchfab.com/3d-models/0c5dce73a0504e2eb7544d2ec1f260c8
+- `planche2.glb` : « Wooden Cutting Board » par Coozy — CC Attribution — https://sketchfab.com/3d-models/5a1c3385222a4f35b208faad2837c5c9
+- `aubergine.glb` : « Eggplant (Game Ready / 2K PBR) » par Meerschaum Digital — CC Attribution — https://sketchfab.com/3d-models/334a3ab0383f49d1bd34575a36ddf4d6
+- `louche.glb` : « Ladle » par Virtual Museums of Małopolska — CC0 Public Domain — https://sketchfab.com/3d-models/33e751c2087542618e2e1a9d9ef77af8
+- `bouteilles.glb` : « Water Bottles » par HGowl — CC Attribution — https://sketchfab.com/3d-models/300baac43615474c8fa3e4da94c78ce1
 - Oignon et textures : Poly Haven (CC0) — https://polyhaven.com

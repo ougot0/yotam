@@ -29,6 +29,7 @@ func _initialize() -> void:
 	_garde_manger()
 	_ilot()
 	_equipements()
+	_deco()
 	_passe_et_porte()
 	_lumieres()
 	_joueur()
@@ -289,7 +290,7 @@ func _ligne_cuisson() -> void:
 	# Évier inox
 	var ev: Node3D = _n(c, Node3D.new(), "Evier", Vector3(2.15, 0, z))
 	_meuble_inox(ev, 1.5, 0.76)
-	_modele(ev, "Bac", "evier", Vector3(0, H - 0.3, 0), 90, 0.0, 0.0, [], Vector3.ZERO)
+	_modele(ev, "Bac", "evier2", Vector3(0, H - 0.17, 0.02), 0, 0.0, 1.0)
 	var evc := StaticBody3D.new()
 	_n(ev, evc, "Col", Vector3(0, H / 2, 0))
 	_forme(evc, Vector3.ZERO, Vector3(1.5, H, 0.76))
@@ -326,6 +327,45 @@ func _equipements() -> void:
 	_modele(e, "Carton2", "carton2", Vector3(L - 0.45, 0, 2.85), -5, 0.4)
 	_modele(e, "Carton3", "carton2", Vector3(L - 0.42, 0.4, 2.8), 20, 0.35)
 	_modele(e, "Journaux", "journaux", Vector3(L - 0.4, 0.5, 2.2), 0, 0.0, 0.3)
+
+
+## Tous les petits objets qui rendent la cuisine vivante.
+func _deco() -> void:
+	var d: Node3D = _n(racine, Node3D.new(), "Deco")
+	var zf := -P + 0.38
+	# Étagère murale au-dessus des plans du fond : épices, sauces
+	_boite(d, "EtagereMurale", Vector3(1.4, 1.75, -P + 0.15), Vector3(3.0, 0.03, 0.28), inox, false)
+	for x in [0.05, 2.75]:
+		_boite(d, "Console", Vector3(x, 1.68, -P + 0.12), Vector3(0.03, 0.14, 0.22), inox_fonce, false)
+	for i in 5:
+		_modele(d, "Epices%d" % i, "epices", Vector3(0.2 + i * 0.12, 1.765, -P + 0.15), i * 30, 0.12)
+	for i in 4:
+		_modele(d, "Sauce%d" % i, "condiment", Vector3(1.1 + i * 0.1, 1.765, -P + 0.14), 0, 0.2)
+	_modele(d, "Balance", "balance", Vector3(2.1, 1.765, -P + 0.15), 0, 0.28)
+	_modele(d, "Toque", "toque", Vector3(2.6, 1.765, -P + 0.15), 20, 0.22)
+	# Sur les plans de travail
+	_modele(d, "Essuietout", "essuietout", Vector3(1.25, H, zf - 0.2), 0, 0.3)
+	_modele(d, "Planche", "planche2", Vector3(-1.4, H, zf - 0.05), 10, 0.0, 0.45)
+	_modele(d, "Oeufs", "oeufs", Vector3(-0.55, H, zf - 0.05), -15, 0.0, 0.3)
+	_modele(d, "Louche", "louche", Vector3(0.2, H, zf + 0.05), 60, 0.0, 0.35)
+	_modele(d, "Huile", "huile20l", Vector3(-3.4, 0, zf + 0.1), 20, 0.42)
+	_modele(d, "Challah", "challah", Vector3(L - 0.4, H, 0.45), 30, 0.0, 0.32)
+	_modele(d, "Ailes", "ailes", Vector3(-0.35, H, P - 0.4), 0, 0.0, 0.26)
+	_modele(d, "Salade", "cuisine211209", Vector3(-L + 0.45, H, -0.1), 0, 0.0, 0.2)
+	# Woks posés sur le porte-casseroles
+	for i in 2:
+		_modele(d, "Wok%d" % i, "wok", Vector3(-L + 0.25, 1.95, -1.2 + i * 0.6), 90, 0.0, 0.45)
+	# Cagettes de légumes
+	_modele(d, "Cagettes", "cagette", Vector3(L - 0.3, 0.17, 1.4), 90, 0.0, 0.8)
+	_modele(d, "Cagette", "cagette2", Vector3(-L + 0.35, 0, 1.85), 90, 0.0, 0.55)
+	for i in 3:
+		_modele(d, "Aubergine%d" % i, "aubergine", Vector3(-L + 0.3 + i * 0.05, 0.14, 1.75 + i * 0.08), 90 + i * 25, 0.0, 0.2)
+	_modele(d, "Eau", "bouteilles", Vector3(-L + 0.35, 0.62, 2.75), 90, 0.0, 0.4)
+	# Murs : horloge, extincteur, boîtier électrique
+	_modele(d, "Horloge", "horloge", Vector3(-L + 0.03, 2.2, -1.6), 90, 0.0, 0.4)
+	_modele(d, "Extincteur", "extincteur", Vector3(1.55, 0, P - 0.15), 180, 0.55)
+	_modele(d, "BoitierElec", "boitierelec", Vector3(-L + 0.1, 1.2, 3.6), 90, 0.6)
+	_modele(d, "Seau", "seau", Vector3(L - 0.5, 0, 3.45), -30, 0.0, 0.55)
 
 
 func _garde_manger() -> void:
