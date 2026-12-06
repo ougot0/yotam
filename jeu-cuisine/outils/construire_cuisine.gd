@@ -132,14 +132,59 @@ func _station(parent: Node, nom_noeud: String, type: int, produit: String, nom: 
 
 
 ## Meuble inox : caisson, plan de travail, plinthe et poignées.
-func _meuble_inox(parent: Node, largeur: float, prof: float) -> void:
-	_boite(parent, "Caisson", Vector3(0, 0.47, 0), Vector3(largeur - 0.01, 0.82, prof - 0.05), inox_fonce, false)
-	_boite(parent, "Plan", Vector3(0, H - 0.02, 0.01), Vector3(largeur, 0.04, prof + 0.02), inox, false)
-	_boite(parent, "Plinthe", Vector3(0, 0.04, 0.02), Vector3(largeur - 0.03, 0.08, prof - 0.1), _mat(Color(0.08, 0.08, 0.09), 0.6), false)
-	var nb := maxi(1, int(round(largeur / 0.6)))
+func _carrelage(c: Color, taille: float, joint: Color, rugo: float, variation := 0.04, marbrure := 0.0) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/carrelage.gdshader")
+	m.set_shader_parameter("couleur", c)
+	m.set_shader_parameter("couleur_joint", joint)
+	m.set_shader_parameter("taille", taille)
+	m.set_shader_parameter("rugosite", rugo)
+	m.set_shader_parameter("variation", variation)
+	m.set_shader_parameter("marbrure", marbrure)
+	return m
+
+
+## Table inox de cuisine pro : plateau, pieds carrés, étagère-grille en bas.
+func _meuble_inox(parent: Node, largeur: float, prof: float, dosseret := true) -> void:
+	_boite(parent, "Plateau", Vector3(0, H - 0.02, 0), Vector3(largeur, 0.04, prof), inox, false)
+	_boite(parent, "Ceinture", Vector3(0, H - 0.07, 0), Vector3(largeur - 0.08, 0.06, prof - 0.08), inox_fonce, false)
+	if dosseret:
+		_boite(parent, "Dosseret", Vector3(0, H + 0.05, -prof / 2 + 0.01), Vector3(largeur, 0.1, 0.02), inox, false)
+	var px := largeur / 2 - 0.04
+	var pz := prof / 2 - 0.04
+	for c in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		_boite(parent, "Pied", Vector3(c.x * px, (H - 0.04) / 2, c.y * pz), Vector3(0.04, H - 0.04, 0.04), inox_fonce, false)
+		_boite(parent, "Patin", Vector3(c.x * px, 0.01, c.y * pz), Vector3(0.05, 0.02, 0.05), _mat(Color(0.1, 0.1, 0.1), 0.6), false)
+	# Étagère-grille du bas : cadre + barreaux
+	var y := 0.2
+	for sz in [-1, 1]:
+		_boite(parent, "Longeron", Vector3(0, y, sz * pz), Vector3(largeur - 0.08, 0.03, 0.025), inox_fonce, false)
+	for sx in [-1, 1]:
+		_boite(parent, "Traverse", Vector3(sx * px, y, 0), Vector3(0.025, 0.03, prof - 0.08), inox_fonce, false)
+	var nb := int((largeur - 0.1) / 0.045)
 	for i in nb:
-		var x := -largeur / 2 + largeur / nb * (i + 0.5)
-		_boite(parent, "Poignee%d" % i, Vector3(x, 0.78, prof / 2 - 0.01), Vector3(largeur / nb * 0.6, 0.015, 0.02), inox, false)
+		var x: float = -largeur / 2 + 0.07 + i * (largeur - 0.14) / maxi(1, nb - 1)
+		_boite(parent, "Barreau%d" % i, Vector3(x, y + 0.015, 0), Vector3(0.012, 0.012, prof - 0.08), inox, false)
+
+
+## Étagère murale inox à 4 niveaux, garnie.
+func _etagere(parent: Node, nom: String, pos: Vector3, rot_y: float, largeur := 1.2, prof := 0.45) -> void:
+	var e: Node3D = _n(parent, StaticBody3D.new(), nom, pos, rot_y)
+	_forme(e, Vector3(0, 0.9, 0), Vector3(largeur, 1.8, prof))
+	for c in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+		_boite(e, "Montant", Vector3(c.x * (largeur / 2 - 0.02), 0.9, c.y * (prof / 2 - 0.02)), Vector3(0.03, 1.8, 0.03), inox_fonce, false)
+	var niveaux := [0.15, 0.6, 1.05, 1.5]
+	for n in niveaux.size():
+		_boite(e, "Niveau%d" % n, Vector3(0, niveaux[n], 0), Vector3(largeur, 0.025, prof), inox, false)
+	# Garniture : piles d'assiettes, casseroles, nourriture
+	for k in 3:
+		for h in 5:
+			_modele(e, "Assiette%d_%d" % [k, h], "kitset", Vector3(-0.35 + k * 0.32, 1.515 + h * 0.012, 0), 0, 0.0, 0.26, ["SM_Plate_01_Dishes"])
+	_modele(e, "Faitout1", "kitset", Vector3(-0.3, 1.065, 0), 0, 0.0, 0.34, ["SM_Pot_02_Coockware_0"])
+	_modele(e, "Faitout2", "kitset", Vector3(0.25, 1.065, 0), 30, 0.0, 0.34, ["SM_Pot_02_Coockware_0"])
+	var aliments := [["Loaf of Bread", 0.32], ["Half Cheese Wheel", 0.24], ["Russet Potato", 0.1], ["Potato", 0.08], ["Mandarin", 0.08], ["Red Pepper", 0.07]]
+	for i in aliments.size():
+		_modele(e, "Aliment%d" % i, "nourriture", Vector3(-0.4 + (i % 3) * 0.38, 0.615 if i < 3 else 0.165, 0.02 * (i % 2)), i * 35, 0.0, aliments[i][1], [aliments[i][0]])
 
 
 # ---------- Construction ----------
@@ -177,10 +222,14 @@ func _environnement() -> void:
 
 func _piece() -> void:
 	var b: Node3D = _n(racine, Node3D.new(), "Piece")
-	var mur := _mat(Color(0.93, 0.91, 0.87), 0.9)
-	var plafond := _mat(Color(0.96, 0.96, 0.95), 0.95)
-	var credence := _tex("long_white_tiles", 0.9, Color(1.0, 1.0, 1.0))
-	_boite(b, "Sol", Vector3(0, -0.05, 0), Vector3(2 * L, 0.1, 2 * P), _mat(Color(0.62, 0.63, 0.64), 0.3))
+	var mur := _carrelage(Color(0.93, 0.93, 0.92), 0.3, Color(0.6, 0.6, 0.6), 0.15, 0.03)
+	var plafond := _mat(Color(0.13, 0.09, 0.06), 0.85)
+	_boite(b, "Sol", Vector3(0, -0.05, 0), Vector3(2 * L, 0.1, 2 * P), _carrelage(Color(0.3, 0.31, 0.32), 0.6, Color(0.55, 0.55, 0.55), 0.3, 0.05, 0.12))
+	var bois := _tex("kitchen_wood", 1.0, Color(0.35, 0.25, 0.18))
+	for i in 8:
+		_boite(b, "Poutre%d" % i, Vector3(-L + 0.6 + i * 1.25, HP - 0.1, 0), Vector3(0.16, 0.2, 2 * P), bois, false)
+	for z in [-2.0, 2.0]:
+		_boite(b, "Solive%.0f" % z, Vector3(0, HP - 0.25, z), Vector3(2 * L, 0.12, 0.2), bois, false)
 	_boite(b, "Plafond", Vector3(0, HP + 0.05, 0), Vector3(2 * L + 0.4, 0.1, 2 * P + 0.4), plafond)
 	_boite(b, "MurFond", Vector3(0, HP / 2, -P - 0.1), Vector3(2 * L + 0.4, HP, 0.2), mur)
 	_boite(b, "MurGauche", Vector3(-L - 0.1, HP / 2, 0), Vector3(0.2, HP, 2 * P), mur)
@@ -190,8 +239,6 @@ func _piece() -> void:
 	_boite(b, "MurDevantD", Vector3((3.85 + L) / 2, HP / 2, P + 0.1), Vector3(L - 3.85, HP, 0.2), mur)
 	_boite(b, "Linteau", Vector3(2.8, 2.65, P + 0.1), Vector3(2.1, 0.7, 0.2), mur)
 	# Crédence carrelée derrière la ligne de cuisson et le garde-manger
-	_boite(b, "CredenceFond", Vector3(0, 1.5, -P + 0.005), Vector3(2 * L, 1.2, 0.01), credence, false)
-	_boite(b, "CredenceGauche", Vector3(-L + 0.005, 1.5, -1.0), Vector3(0.01, 1.2, 6.0), credence, false)
 	# Plinthe murale
 	for m in [["PlintheFond", Vector3(0, 0.05, -P + 0.01), Vector3(2 * L, 0.1, 0.02)], ["PlintheD", Vector3(L - 0.01, 0.05, 0), Vector3(0.02, 0.1, 2 * P)]]:
 		_boite(b, m[0], m[1], m[2], inox_fonce, false)
@@ -267,6 +314,13 @@ func _equipements() -> void:
 	_modele(pm, "MicroOndes", "micro", Vector3(-0.3, H, -0.08), 0, 0.0, 0.52)
 	_modele(pm, "Bol", "kpack", Vector3(0.35, H, 0.0), 0, 0.0, 0.26, ["Bowl"])
 	_modele(pm, "Fouet", "kpack", Vector3(0.35, H + 0.1, 0.05), 30, 0.0, 0.3, ["Whisk"])
+	_etagere(e, "EtagereDroite", Vector3(L - 0.25, 0, 1.4), -90, 1.0)
+	_etagere(e, "EtagereGauche", Vector3(-L + 0.25, 0, 2.75), 90, 1.1)
+	_modele(e, "PorteCasseroles", "rackpoeles", Vector3(-L + 0.25, 1.75, -0.7), 0, 0.42)
+	var lv := StaticBody3D.new()
+	_n(e, lv, "LaveVaisselle", Vector3(-4.3, 0, P - 0.45), 180)
+	_forme(lv, Vector3(0, 0.75, 0), Vector3(0.95, 1.5, 0.9))
+	_modele(lv, "Modele", "lavevaisselle", Vector3.ZERO, 0, 2.2)
 	# Cartons de livraison dans le coin
 	_modele(e, "Carton1", "carton1", Vector3(L - 0.4, 0, 2.2), 10, 0.5)
 	_modele(e, "Carton2", "carton2", Vector3(L - 0.45, 0, 2.85), -5, 0.4)
@@ -287,13 +341,13 @@ func _garde_manger() -> void:
 			_item(s, liste[i][1], Vector3(-0.12 + k * 0.12, H + 0.01, 0.03 * (k % 2)), k * 40)
 		var t := Label3D.new()
 		t.text = liste[i][2].to_upper()
-		t.font_size = 40
-		t.pixel_size = 0.0035
+		t.font_size = 28
+		t.pixel_size = 0.003
 		t.modulate = Color(0.15, 0.15, 0.17)
 		t.outline_size = 0
 		_n(s, t, "Etiquette", Vector3(0, 1.55, -0.37))
 	# Planche murale avec ustensiles
-	_modele(g, "Ustensiles", "kitset", Vector3(-L + 0.2, 1.55, 2.4), 90, 0.0, 0.5, ["SM_Ladle", "SM_Spatula", "SM_BigSpoon"])
+	_modele(g, "Ustensiles", "kitset", Vector3(-L + 0.2, 1.55, 1.6), 90, 0.0, 0.5, ["SM_Ladle", "SM_Spatula", "SM_BigSpoon"])
 
 
 func _ilot() -> void:
@@ -303,7 +357,9 @@ func _ilot() -> void:
 	for p in postes:
 		var nom := "Planche à découper" if p[1] == 2 else ("Assiettes" if p[1] == 0 else "Plan de travail")
 		var s := _station(i, p[0], p[1], "assiette" if p[1] == 0 else "", nom, Vector3(p[2], 0, z), Vector3(0.8, H, 1.0), 0, Vector3(0, H + 0.012, 0.12))
-		_meuble_inox(s, 0.8, 1.0)
+		_meuble_inox(s, 0.8, 1.0, false)
+		if p[0] in ["Decoupe2", "PlanIlot"]:
+			_modele(s, "Faitout", "kitset", Vector3(0, 0.22, 0.15), 15, 0.0, 0.4, ["SM_Pot_02_Coockware_0"])
 		if p[1] == 2:
 			_modele(s, "Planche", "kitset", Vector3(0, H, 0.1), 0, 0.0, 0.5, ["SM_CuttingBoard_Small_Trays_0"])
 			var cout := _modele(s, "Couteau", "couteau", Vector3(0.23, H + 0.012, 0.05), 0, 0.0, 0.0, [], Vector3(0, 0, 90))
@@ -368,17 +424,20 @@ func _lumieres() -> void:
 	var k := 0
 	for x in [-3.2, 0.0, 3.2]:
 		for z in [-2.6, 1.0]:
-			_modele(l, "Plafonnier%d" % k, "plafonnier", Vector3(x, HP - 0.09, z), 0, 0.0, 1.3, [], Vector3(90, 0, 0))
-			_boite(l, "Diffuseur%d" % k, Vector3(x, HP - 0.095, z), Vector3(1.2, 0.01, 0.5), led, false)
+			var r: Node3D = _n(l, Node3D.new(), "Reglette%d" % k, Vector3(x, 2.55, z))
+			_boite(r, "Boitier", Vector3(0, 0.03, 0), Vector3(1.4, 0.07, 0.26), _mat(Color(0.25, 0.26, 0.27), 0.4, 0.6), false)
+			for t in 3:
+				_boite(r, "Tube%d" % t, Vector3(0, -0.015, -0.07 + t * 0.07), Vector3(1.3, 0.025, 0.025), led, false)
+			for cx in [-0.55, 0.55]:
+				_boite(r, "Cable", Vector3(cx, (HP - 2.55) / 2, 0), Vector3(0.006, HP - 2.55, 0.006), _mat(Color(0.05, 0.05, 0.05)), false)
 			var o := OmniLight3D.new()
 			o.light_color = Color(1, 0.97, 0.93)
-			o.light_energy = 1.1
+			o.light_energy = 1.3
 			o.omni_range = 5.5
 			o.shadow_enabled = k % 2 == 0
-			_n(l, o, "Lumiere%d" % k, Vector3(x, HP - 0.4, z))
+			_n(l, o, "Lumiere%d" % k, Vector3(x, 2.4, z))
 			k += 1
 	# Suspension linéaire au-dessus de l'îlot
-	_modele(l, "SuspensionIlot", "lampe_m", Vector3(0, HP - 1.15, 0), 0, 0.0, 2.6)
 	var s := SpotLight3D.new()
 	s.light_energy = 2.5
 	s.spot_range = 3.0

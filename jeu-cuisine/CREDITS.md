@@ -26,4 +26,8 @@ Modèles gratuits venant de Sketchfab (via le miroir Objaverse). Merci aux auteu
 - `caisse.glb` : « Canarian Cafe -cash register » par Lanzaman — CC Attribution — https://sketchfab.com/3d-models/a785cf24aa624c30a69b59c60c473d8d
 - `tv.glb` : « TV » par CN Entertainment — CC Attribution — https://sketchfab.com/3d-models/1b7eff20a86b4cc692bc4222ac1ac252
 - `plafonnier.glb` : « ceiling lamp » par MelaSoliToll — CC Attribution — https://sketchfab.com/3d-models/6dde3d0ffa8348aa98f833aa42234929
+- `kassets.glb` : « Kitchen - Assets » par Evan Petrov — CC Attribution — https://sketchfab.com/3d-models/1bf20d2de7f749d889d69c42207ca669
+- `lavevaisselle.glb` : « Professional Dishwasher » par FractDesign — CC Attribution — https://sketchfab.com/3d-models/5fca08c4867e40cf991813dfcd9537bb
+- `rackpoeles.glb` : « Wall pan rack » par Sousinho — CC Attribution — https://sketchfab.com/3d-models/30670ee10e524344bad2030a7833c8d6
+- `nourriture.glb` : « Game Ready Food Asset Pack » par Meerschaum Digital — CC Attribution — https://sketchfab.com/3d-models/822fa185ff9d492ca5999dd4df18e0d0
 - Oignon et textures : Poly Haven (CC0) — https://polyhaven.com
